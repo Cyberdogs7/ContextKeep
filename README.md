@@ -113,6 +113,25 @@ This will expose:
 
 Your data is safely stored in a Docker volume (`contextkeep-data`) so it persists between restarts.
 
+### Deployment on Cosmos Server (via pre-built images)
+
+If you are using [Cosmos Server](https://cosmos-cloud.io/) or prefer not to build the Docker image from source locally, you can use the pre-built images published to GitHub Container Registry (`ghcr.io`).
+
+1. Download the `cosmos-compose.example.yml` file from the repository.
+2. In your Cosmos Server instance, create a new application using Docker Compose.
+3. Paste the contents of `cosmos-compose.example.yml`.
+4. Ensure you replace `<your-github-username>` with the GitHub repository owner's username where the image is published.
+5. Deploy the application. Cosmos will pull the pre-built image directly.
+
+#### For Repository Owners: How to Publish the Image
+The Docker image is automatically built and published to GitHub Container Registry using GitHub Actions whenever a new Release is published.
+
+1. Go to the **Releases** section on your GitHub repository.
+2. Click **Draft a new release**.
+3. Choose a tag (e.g., `v1.3.0`), add a title and description.
+4. Click **Publish release**.
+5. *Note: By default, GitHub Actions publishes packages as Private. To make the image accessible to Cosmos Server without authentication, go to your GitHub Organization/User Settings > Packages, find the `contextkeep` package, and change its visibility to **Public**.*
+
 ### Local Installation
 
 1.  **Clone the repository:**
